@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shade Smuggler: turn the sun, walk in the shade it throws</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b2fd0'/%3E%3Cpath d='M4 18a12 12 0 0 1 24 0z' fill='%23ffd23e'/%3E%3Cpath d='M16 18v8' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style/ink-paper-and-type.css">
+<link rel="stylesheet" href="style/signs-over-the-square.css">
+<link rel="stylesheet" href="style/pages.css">
+</head>
+<body>
+<canvas id="square" aria-label="The square, seen from above"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header id="signboard">
+  <div id="place"><b></b><span></span></div>
+  <div id="errand" role="status"></div>
+  <div id="purse"><div id="soldi"><b></b><span>soldi</span></div><div id="closing"><b></b><span>till the gates shut</span></div></div>
+</header>
+<footer id="sill">
+  <div id="cover" role="status"><i></i><div><b></b><span></span></div></div>
+  <div id="dial"></div>
+  <div id="satchel"></div>
+</footer>
+<div id="advice" role="status"></div>
+<div id="callout" role="alert"></div>
+<main id="page" hidden></main>
+<script type="module" src="src/shade-smuggler.js"></script>
+</body>
+</html>

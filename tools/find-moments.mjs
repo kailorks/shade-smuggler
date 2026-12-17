@@ -1,5 +1,5 @@
 // Looks for moments worth a photograph: in the shade, a warden full of doubt close by, another on his beat in view, a
-// close shave just paid.   node tools/find-moments.mjs <sky> <district, ids or all> [tries] [chase]
+// close shave just paid.   node tools/find-moments.mjs <sky> <district, ids or all> [tries] [chase|paid]
 import { PLACES, dayAt } from '../game/src/day/every-day-in-the-book.js';
 import { Day } from '../game/src/day/one-day-from-gate-to-gate.js';
 import { FollowTheRoute } from '../game/src/hint/the-swift-shows-a-way.js';
@@ -26,6 +26,8 @@ for (const p of PLACES.filter((q) => district === 'all' || district.split(',').i
       if (!inView(day, w.x, w.z)) continue;
       const gap = Math.min(...near.map((g) => Math.hypot(g.x - w.x, g.z - w.z)));
       if (gap < 1.7) continue;
+      const justPaid = day.secs - paid < 1 && day.secs - paid > 0.3;
+      if (want === 'paid' && !justPaid) continue;
       const doubt = near.filter((g) => inView(day, g.x, g.z) && (g.mood === 'curious' || g.mood === 'search') && g.notice > 0.3).length, eyes = near.filter((g) => !g.rule.blind).length;
       if (want === 'chase') {
         const after = near.find((g) => g.mood === 'chase' && g.walking && inView(day, g.x, g.z)), gap = after && Math.hypot(after.x - w.x, after.z - w.z);
@@ -36,7 +38,7 @@ for (const p of PLACES.filter((q) => district === 'all' || district.split(',').i
       }
       if (!w.shaded || day.tally.alarms) continue;
       const middle = 1 - Math.abs(w.x - 10) / 10 - Math.abs(w.z - 5.5) / 14;
-      const s = doubt * 3 + Math.min(3, eyes) + (day.secs - paid < 0.9 && day.secs - paid > 0.25 ? 4 : 0) + middle * 2 + day.wardens.filter((g) => g.learned >= 1).length * 0.8 + (day.winding ? 0.7 : 0) + (day.loot.some((l) => l.taken) && day.loot.some((l) => !l.taken) ? 1 : 0);
+      const s = doubt * 3 + Math.min(3, eyes) + (justPaid ? 4 : 0) + middle * 2 + day.wardens.filter((g) => g.learned >= 1).length * 0.8 + (day.winding ? 0.7 : 0) + (day.loot.some((l) => l.taken) && day.loot.some((l) => !l.taken) ? 1 : 0);
       if (!best || s > best.s) best = { s, day: [p.id, +sky], secs: +day.secs.toFixed(3), slips: slips.map((q) => q.map((v) => +v.toFixed(3))), name: p.name };
     }
   }

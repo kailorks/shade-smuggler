@@ -14,5 +14,5 @@ export const titlePage = ({ next }) => `
     <button data-go="daily">Today's job</button>
     <button data-go="watch">Know the watch</button>
   </nav>
-  <p class="count">${sealsWon()} of ${DAYS * SEALS.length} seals won. <kbd>WASD</kbd> walk <kbd>Q</kbd> <kbd>E</kbd> turn the sun <kbd>Space</kbd> parasol <kbd>Click</kbd> coin</p>
+  <p class="count">${sealsWon()} of ${DAYS * SEALS.length} seals won. <kbd>WASD</kbd> walk <kbd>Q</kbd> <kbd>E</kbd> turn the sun <kbd>Shift</kbd> sneak <kbd>F</kbd> parasol <kbd>Click</kbd> coin</p>
 </section>`;

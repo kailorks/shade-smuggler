@@ -14,7 +14,7 @@ export function tellTheNews(day, { picture, labels, quiet }) {
     if (e.what === 'step') rings.ring(day.who.gait === 'run' ? 'loud' : 'step', e.x, e.z);
     if (['coin', 'alarm', 'learned'].includes(e.what)) rings.ring(e.what, e.x, e.z);
     if (quiet) continue;
-    if (e.what === 'nearmiss') labels.slip(day.who.x, day.who.z, `+${e.pay}`, `Close shave ×${e.pay / 150}`);
+    if (e.what === 'nearmiss') labels.slip(day.who.x, day.who.z, `+${e.pay}`, e.pay > 150 ? `Close shave ×${e.pay / 150}` : 'Close shave');
     if (e.what === 'steal') {
       labels.slip(e.x, e.z, `+${e.pay}`, 'Parasol stolen back');
       if (e.last) callOut('That is all of them. To the gate!', true);

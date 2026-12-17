@@ -104,7 +104,7 @@ function frame(dt) {
   const ask = demo ? demo.ask(day, dt) : hands.ask(dt, (x, y) => toGround(picture.stage, x, y));
   if (!game.paused && day.status === 'play') {
     day.step(dt, ask);
-    tellTheNews(day, { picture, labels: signs.labels, quiet: !!demo });
+    tellTheNews(day, { picture, labels: signs.labels, quiet: demo && !demo.loud });
     if (day.status !== 'play') demo ? setTimeout(() => game.demo === demo && openDay((day.level.id + 7) % 48, 0, true), 1500) : endDay(day);
     if (day.winding && !demo) ratchet(day.t, day.winding);
   }

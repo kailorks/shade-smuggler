@@ -23,8 +23,8 @@ export class Labels {
     }
     if (n.className !== look) n.className = look;
     if (n.dataset.was !== html) n.innerHTML = n.dataset.was = html;
-    const [px, py] = toScreen(this.stage, x, y, z), half = n.offsetWidth / 2 + 6;
-    n.style.transform = `translate(${Math.min(this.stage.width - half, Math.max(half, px)).toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, ${up})`;
+    const [px, py] = toScreen(this.stage, x, y, z), half = n.offsetWidth / 2 + 6, roof = this.stage.height * 0.09 + n.offsetHeight;
+    n.style.transform = `translate(${Math.min(this.stage.width - half, Math.max(half, px)).toFixed(1)}px, ${Math.max(roof, py).toFixed(1)}px) translate(-50%, ${up})`;
     n.hidden = false;
     this.seen.add(key);
   }
@@ -56,7 +56,7 @@ export class Labels {
     const i = day.wardens.reduce((b, w, k) => (w.learned >= 1 && w.mood === 'beat' && !w.beat.still && !w.rule.device && (b < 0 || far(w) < far(day.wardens[b])) ? k : b), -1);
     if (i < 0) return;
     const at = onBeat(day.wardens[i].beat, day.t + AHEAD);
-    this.pin('ghost', `${nameOf(day.wardens[i], i, day.level.id)} in ${AHEAD} min`, 'tag ghost', at.x, 1.6, at.z);
+    this.pin('ghost', `${nameOf(day.wardens[i], i, day.level.id)}, ${AHEAD} min ahead`, 'tag ghost', at.x, 1.6, at.z);
   }
 
   update(day, dt) {
@@ -71,7 +71,7 @@ export class Labels {
     this.slips = this.slips.filter((s, i) => {
       s.k += dt / 1.7;
       if (s.k >= 1) return false;
-      this.pin('s' + s.id, s.html, 'pay', s.x, 2.2 + s.k * 1.1 + (i % 2) * 0.2, s.z);
+      this.pin('s' + s.id, s.html, 'pay', s.x, 2.75 + s.k * 1.1 + (i % 2) * 0.2, s.z);
       this.pins.get('s' + s.id).style.opacity = Math.min(1, (1 - s.k) * 3);
       return true;
     });

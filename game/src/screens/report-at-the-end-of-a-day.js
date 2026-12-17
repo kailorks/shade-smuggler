@@ -10,7 +10,7 @@ const HEADS = { caught: ['Caught!', 'The Duke keeps his parasols. For now.'], sh
 export function reportPage({ day, best }) {
   if (day.status !== 'away') {
     const [head, line] = HEADS[day.status];
-    return `<section class="slip"><h2>${head}</h2><p>${line}</p><nav>${day.status === 'caught' ? '<button class="main" data-go="again">Back to your last parasol</button>' : ''}<button data-go="retry">Start the day over</button><button data-go="map">The squares</button></nav></section>`;
+    return `<section class="slip"><h2>${head}</h2><p>${line}</p><nav>${day.status === 'caught' ? `<button class="main" data-go="again">${day.loot.some((p) => p.taken) ? 'Back to your last parasol' : 'Back to the gate'}</button>` : ''}<button data-go="retry">Start the day over</button><button data-go="map">The squares</button></nav></section>`;
   }
   const won = sealsOf(day), shaded = day.track.filter((p) => p[2]).length / Math.max(1, day.track.length);
   const facts = [[minutes(day.secs), `par ${minutes(day.level.par)}`], [`${Math.round(shaded * 100)}%`, 'walked in shade'], [day.tally.nearMisses, 'close shaves'], [`${day.tally.learned} of ${day.wardens.length}`, 'beats learned']];

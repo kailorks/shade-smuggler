@@ -1,5 +1,5 @@
-// What the player is asking for right now, from keys, wheel and mouse.
-const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run', ControlLeft: 'sneak', KeyC: 'sneak', KeyQ: 'back', KeyE: 'on' };
+// What the player is asking for right now, from keys, wheel and mouse. No Ctrl anywhere: Ctrl+W would close the tab.
+const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'sneak', ShiftRight: 'sneak', Space: 'run', KeyQ: 'back', KeyE: 'on' };
 
 export class Hands {
   constructor(canvas) {
@@ -10,8 +10,8 @@ export class Hands {
     this.on = {};
     addEventListener('keydown', (e) => {
       if (KEYS[e.code]) this.held.add(KEYS[e.code]);
-      if (e.code === 'Space') this.once.parasol = !e.repeat;
-      if (KEYS[e.code] || e.code === 'Space') if (document.querySelector('#page').hidden) e.preventDefault();
+      if (e.code === 'KeyF' && !e.repeat) this.once.parasol = true;
+      if (KEYS[e.code]) if (document.querySelector('#page').hidden) e.preventDefault();
       if (!e.repeat) this.on[e.code]?.(e);
     });
     addEventListener('keyup', (e) => this.held.delete(KEYS[e.code]));

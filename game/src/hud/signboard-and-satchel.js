@@ -29,7 +29,7 @@ export class Signboard {
     put(this.closing.firstElementChild, minutes(left));
     this.closing.classList.toggle('late', left < 20);
     const near = parasolInReach(day) >= 0;
-    put(this.satchel, `<div class="${day.held.length || near ? '' : 'spent'}"><kbd>Space</kbd>${near ? 'fold' : 'open'}<em>${parasolPicture(day.held[day.held.length - 1] ?? 0)}</em></div>
-<div class="${day.coins ? '' : 'spent'}"><kbd>Click</kbd>coin<em>${day.coins}</em></div><div><kbd>Ctrl</kbd>sneak</div><div><kbd>Shift</kbd>run</div>`);
+    put(this.satchel, `<div class="${day.held.length || near ? '' : 'spent'}"><kbd>F</kbd>${near ? 'fold' : 'open'}<em>${parasolPicture(day.held[day.held.length - 1] ?? 0)}<small>×${day.held.length}</small></em></div>
+<div class="${day.coins ? '' : 'spent'}"><kbd>Click</kbd>coin<em>${day.coins}</em></div><div><kbd>Shift</kbd>sneak</div><div><kbd>Space</kbd>run</div>`);
   }
 }

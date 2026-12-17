@@ -3,8 +3,8 @@
 const LESSONS = [
   'Violet ground is shade. A warden sees into it no further than two steps. Keep to it and cross the sun when his cone is away.',
   'Hold E to wind the sun on, Q to wind it back. The shade moves, and so do the wardens. Wait in the shade to wind the dial up again.',
-  'Walking is heard up close. Hold Ctrl to sneak behind a warden, Shift to run when nobody is near.',
-  'Press Space to open a parasol and stand in its shade. Press it again to fold it. Every parasol must come with you.',
+  'Walking is heard up close. Hold Shift to sneak behind a warden, Space to run when nobody is near.',
+  'Press F to open a parasol and stand in its shade. Press it again to fold it. Every parasol must come with you.',
   'Click to toss a coin. Wardens go to see what rang. You have three.',
   'Watch a warden and you learn his beat: dots show his way, and his ghost walks it half an hour ahead.',
 ];

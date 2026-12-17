@@ -1,5 +1,9 @@
 # Shade Smuggler
 
+[![make.fun · best-stealth-game-20261216-1200](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/kailorks/shade-smuggler/rank.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/kailorks/shade-smuggler/reward.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200?utm_source=github&utm_medium=readme&utm_campaign=best-stealth-game-20261216-1200)
+
 A stealth game where the sun is your accomplice. Duke Meridio has put a tax on shade and locked up the parasols of the town of Noon. You have stolen his sundial. Wind it and the sun, the shade and every warden on his beat turn with it. You do not.
 
 Open `game/index.html` from any static server (`node serve.ts`), in desktop Chrome. No network, no build step.
@@ -24,3 +28,5 @@ Open `game/index.html` from any static server (`node serve.ts`), in desktop Chro
 `game/src/shade` the sun and its shade, `dial` the winding, `watch` the wardens, `smuggler` you, `day` the rules of a day, `town` and `squares` the places, `draw` the picture, `hud`, `screens`, `sound`, `hint`, `play`, `shots`.
 
 three.js (MIT) is vendored in `game/vendor`; the fonts Caprasimo and Rubik (OFL) are in `game/fonts`. Everything else, all art and all sound, is made by the code here. MIT licence.
+
+Entered in the [make.fun](https://make.fun/bounty/best-stealth-game-20261216-1200) stealth game bounty.

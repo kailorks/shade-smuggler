@@ -13,7 +13,7 @@ export class DialSign {
       <g data-a="hours"></g>
       <g data-a="sun"><circle r="19" fill="#ffc21f" stroke="#fff6e2" stroke-width="3.5"/><g stroke="#fff6e2" stroke-width="3.5" stroke-linecap="round">${Array.from({ length: 8 }, (_, i) => `<path d="M0-24v-5" transform="rotate(${i * 45})"/>`).join('')}</g></g>
       <text data-a="time" text-anchor="middle" font-size="23" style="font-weight:900" x="${W / 2}" y="68"></text>
-      <text text-anchor="middle" font-size="14.5" x="${W / 2}" y="${H - 5}">Turn the sun, and the shade and the wardens turn with it</text>
+      <text text-anchor="middle" font-size="14.5" x="${W / 2}" y="${H - 5}">Q and E turn the sun. Every beat runs by the clock.</text>
       ${[['back', 25, 'Q', '◀'], ['on', W - 25, 'E', '▶']].map(([k, x, key, mark]) => `<g data-a="${k}" style="cursor:pointer"><rect x="${x - 25}" y="14" width="50" height="62" rx="12" fill="#ffc21f"/><text x="${x}" y="47" text-anchor="middle" font-size="31" style="fill:#2a1848;font-weight:900">${key}</text><text x="${x}" y="68" text-anchor="middle" font-size="17" style="fill:#2a1848">${mark}</text></g>`).join('')}
     </svg>`;
     this.part = Object.fromEntries([...root.querySelectorAll('[data-a]')].map((n) => [n.dataset.a, n]));

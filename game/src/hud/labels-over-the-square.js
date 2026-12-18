@@ -24,7 +24,7 @@ export class Labels {
     if (n.className !== look) n.className = look;
     if (n.dataset.was !== html) n.innerHTML = n.dataset.was = html;
     const [px, py] = toScreen(this.stage, x, y, z), half = n.offsetWidth / 2 + 6, roof = this.stage.height * 0.09 + n.offsetHeight;
-    n.style.transform = `translate(${Math.min(this.stage.width - half, Math.max(half, px)).toFixed(1)}px, ${Math.max(roof, py).toFixed(1)}px) translate(-50%, ${up})`;
+    n.style.transform = `translate(${Math.min(this.stage.width - this.stage.margins.panel * (this.stage.height / 800) - half, Math.max(half, px)).toFixed(1)}px, ${Math.max(roof, py).toFixed(1)}px) translate(-50%, ${up})`;
     n.hidden = false;
     this.seen.add(key);
   }

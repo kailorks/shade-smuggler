@@ -14,7 +14,7 @@ export function setUpStage(canvas) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#c98f5c');
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 20, 320);
-  return { renderer, scene, camera, width: 1280, height: 800, margins: { top: 64, bottom: 104, side: 6 } };
+  return { renderer, scene, camera, width: 1280, height: 800, margins: { top: 66, bottom: 160, side: 6, panel: 250 } };
 }
 
 /** Fits the square between the bars at the top and bottom of the screen. */
@@ -26,13 +26,16 @@ export function frameSquare(stage, width, height) {
   camera.aspect = width / height;
   const corners = [[-0.7, 0, DEEP + 0.35], [WIDE + 0.7, 0, DEEP + 0.35], [-0.2, 2.3, -0.2], [WIDE + 0.2, 2.3, -0.2]].map((p) => new THREE.Vector3(...p));
   const scale = height / 800;
-  const want = { x: 1 - (2 * margins.side * scale) / width, top: 1 - (2 * margins.top * scale) / height, low: -1 + (2 * margins.bottom * scale) / height };
+  const room = width - margins.panel * scale; // the watch panel takes the right-hand side
+  camera.aspect = room / height;
+  const want = { x: 1 - (2 * margins.side * scale) / room, top: 1 - (2 * margins.top * scale) / height, low: -1 + (2 * margins.bottom * scale) / height };
   let far = 60, aimZ = DEEP / 2;
   const at = new THREE.Vector3();
   for (let i = 0; i < 60; i++) {
     camera.position.set(WIDE / 2, Math.sin(TILT) * far, aimZ + Math.cos(TILT) * far);
     camera.lookAt(WIDE / 2, 0, aimZ);
     camera.updateMatrixWorld();
+    camera.clearViewOffset();
     camera.updateProjectionMatrix();
     let x = 0, top = -9, low = 9;
     for (const c of corners) {
@@ -45,6 +48,10 @@ export function frameSquare(stage, width, height) {
     far *= 1 + (grow - 1) * 0.7;
     aimZ -= ((top + low) / 2 - (want.top + want.low) / 2) * far * 0.22;
   }
+  // the same lens over the whole screen, slid left so the square sits beside the panel
+  camera.aspect = width / height;
+  camera.setViewOffset(width, height, (margins.panel * scale) / 2, 0, width, height);
+  camera.updateProjectionMatrix();
 }
 
 /** Where a spot in the square falls on the screen, in pixels. */

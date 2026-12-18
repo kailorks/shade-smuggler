@@ -15,6 +15,8 @@ import { DialSign } from './hud/the-dial-under-the-square.js';
 import { CoverSign } from './hud/in-the-shade-or-in-the-sun.js';
 import { Signboard } from './hud/signboard-and-satchel.js';
 import { Labels } from './hud/labels-over-the-square.js';
+import { WatchPanel } from './hud/the-watch-panel.js';
+import { tallyLine } from './hud/a-line-of-counts.js';
 import { advise, hush } from './hud/callouts-and-advice.js';
 import { showPage, hidePage } from './screens/turn-the-page.js';
 import { playOn } from './sound/a-lazy-guitar.js';
@@ -26,7 +28,8 @@ import { poseForShot } from './shots/pose-a-real-moment.js';
 const TICK = 1 / 60;
 const canvas = document.querySelector('#square');
 const game = { picture: new Picture(canvas), hands: new Hands(canvas), day: null, demo: null, paused: false, sky: 0 };
-const signs = { dial: new DialSign(document.querySelector('#dial'), (way) => (game.hands.pressed = way)), cover: new CoverSign(document.querySelector('#cover')), board: new Signboard(), labels: new Labels(game.picture.stage) };
+const signs = { dial: new DialSign(document.querySelector('#dial'), (way) => (game.hands.pressed = way)), cover: new CoverSign(document.querySelector('#cover')), board: new Signboard(), labels: new Labels(game.picture.stage), watch: new WatchPanel(document.querySelector('#watch')) };
+document.querySelector('#tally').textContent = tallyLine();
 const swift = new Swift(game.picture.stage.scene, (text) => advise(text, 4));
 
 function openDay(id, sky, demo = false) {
@@ -114,6 +117,7 @@ function frame(dt) {
   signs.cover.update(day);
   signs.board.update(day);
   signs.labels.update(day, dt);
+  signs.watch.update(day);
   if (!demo) playOn(day.wardens.some((w) => w.mood === 'chase') ? 'chase' : day.wardens.some((w) => w.mood !== 'beat') ? 'doubt' : 'calm');
 }
 

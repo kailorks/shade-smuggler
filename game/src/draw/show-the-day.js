@@ -10,7 +10,7 @@ import { stirWater } from './pools-fountains-and-vats.js';
 import { WardenOnScreen } from './one-warden-on-screen.js';
 import { Rings } from './footsteps-ring-through-walls.js';
 import { WhereYouStand } from './where-you-stand.js';
-import { loadBundle, makeSmuggler } from './the-smuggler.js';
+import { SIZE, loadBundle, makeSmuggler } from './the-smuggler.js';
 import { stepFigure } from './figure-parts.js';
 import { openCanopy, taxedParasol } from './parasols.js';
 import { inkLine } from './ink-line-round-figures.js';
@@ -86,7 +86,7 @@ export class Picture {
     stirWater(time);
     this.you.position.set(who.x, 0, who.z);
     this.you.rotation.y = -who.dir;
-    this.you.scale.y = who.gait === 'sneak' ? 0.98 : 1.2;
+    this.you.scale.y = who.gait === 'sneak' ? SIZE * 0.82 : SIZE;
     stepFigure(this.you, who.stride + day.track.length, !who.still);
     loadBundle(this.you, day.held);
     this.feet.update(who, time);

@@ -50,14 +50,27 @@
 
 #advice { position: fixed; left: calc(50% - 7.8em); bottom: 11.2em; translate: -50% 0; max-width: 60em; padding: 0.5em 1em; border-radius: 0.7em; background: var(--paper); font-size: 1.12em; font-weight: 700; box-shadow: 0 0 0 0.16em var(--ink); transition: opacity 0.3s; }
 #advice:empty, #advice.gone { opacity: 0; }
-#callout { position: fixed; left: calc(50% - 7.8em); top: 5.2em; translate: -50% 0; padding: 0.28em 0.9em; border-radius: 0.5em; font: 400 2em/1.1 Caprasimo; background: var(--coral); color: #fff; box-shadow: 0 0 0 0.1em #fff; transition: opacity 0.25s; }
+#callout { position: fixed; left: calc(50% - 7.8em); top: 3.6em; translate: -50% 0; padding: 0.28em 0.9em; border-radius: 0.5em; font: 400 2em/1.1 Caprasimo; background: var(--coral); color: #fff; box-shadow: 0 0 0 0.1em #fff; transition: opacity 0.25s; }
 #callout.gone, #callout:empty { opacity: 0; }
 #callout.good { background: var(--safe); }
 body.posed #callout:not(:empty), body.posed #advice:not(:empty) { opacity: 1; transition: none; }
 
 #tally { grid-column: 1 / -1; text-align: center; font: 800 0.98em/1.1 Rubik; letter-spacing: 0.06em; color: var(--gold); }
-#motto { position: fixed; bottom: 5.55em; left: calc(50% - 7.8em); translate: -50% 0; padding: 0.18em 0.9em 0.24em; border-radius: 0.6em; background: var(--paper); font: 400 1.5em/1.1 Caprasimo; white-space: nowrap; box-shadow: 0 0 0 0.12em var(--ink), 0 0.2em 0 0.1em var(--ink); }
-#watch { position: fixed; top: 4.1em; right: 0; bottom: 8em; width: 15.6em; padding: 0.6em 0.75em; background: #fff6e2; border-left: 0.2em solid var(--ink); display: flex; flex-direction: column; gap: 0.35em; overflow: hidden; }
+#motto { position: fixed; left: 0; right: 0; display: grid; grid-auto-flow: column; justify-content: center; align-content: center; gap: 0.3em; background: var(--gold); color: var(--ink); white-space: nowrap; box-shadow: inset 0 -0.14em 0 #0002; }
+#motto, #motto b { font: 400 1em/1 Caprasimo; }
+#motto { font-size: 1.62em; top: 2.53em; height: 1.42em; }
+#motto b { color: #b3123f; }
+#spot { position: fixed; left: 0.6em; right: 16.2em; bottom: 8.35em; height: 1.95em; display: flex; align-items: center; gap: 0.7em; padding: 0 0.8em; border-radius: 0.5em; background: var(--ink); color: var(--paper); font-weight: 700; white-space: nowrap; }
+#spot b { font-weight: 800; }
+#spot em { width: 12em; font-style: normal; color: var(--gold); font-variant-numeric: tabular-nums; }
+#spot .bar { flex: 1; display: flex; height: 1.05em; border-radius: 0.25em; overflow: hidden; box-shadow: 0 0 0 0.12em #fff6e2; }
+#spot .bar i { flex: 1; }
+#spot .key { display: flex; align-items: center; gap: 0.35em; font-size: 0.9em; }
+#spot .key i { width: 0.95em; height: 0.95em; border-radius: 0.2em; margin-left: 0.5em; }
+#spot .shade { background: #6a58c8; }
+#spot .sun { background: #ffe3ae; }
+#spot .seen { background: #ff7a00; }
+#watch { position: fixed; top: 6.4em; right: 0; bottom: 8em; width: 15.6em; padding: 0.6em 0.75em; background: #fff6e2; border-left: 0.2em solid var(--ink); display: flex; flex-direction: column; gap: 0.35em; overflow: hidden; }
 #watch .next { padding: 0.4em 0.55em; border-radius: 0.45em; background: var(--ink); color: var(--paper); font-size: 0.92em; font-weight: 700; line-height: 1.25; }
 #watch h4 { font: 400 1.3em/1 Caprasimo; }
 #watch ol, #watch ul { list-style: none; padding: 0; display: grid; gap: 0.32em; }
@@ -77,7 +90,20 @@ body.posed #callout:not(:empty), body.posed #advice:not(:empty) { opacity: 1; tr
 #watch .legend li { display: flex; gap: 0.5em; align-items: center; font-size: 0.86em; font-weight: 600; line-height: 1.15; }
 #watch .legend i { flex: none; width: 1.7em; height: 1.1em; border-radius: 0.25em; }
 #watch .legend .sight { background: #ff8400; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
-#watch .legend .shade { background: #8f82c9; box-shadow: inset 0 0 0 0.12em #c9ddff; }
+#watch .legend .shade { background: #5d4aa8; box-shadow: inset 0 0 0 0.12em #c9ddff; }
 #watch .legend .beat { background: radial-gradient(circle, #d8432f 28%, transparent 30%) 0 50% / 0.55em 0.55em repeat-x; }
 #watch .legend .ring { border-radius: 50%; width: 1.1em; margin: 0 0.3em; box-shadow: inset 0 0 0 0.16em #d8432f; }
-body.demo #watch, body.demo #motto { visibility: hidden; }
+body.demo #watch, body.demo #motto, body.demo #spot { position: fixed; top: 4.1em; left: 0; right: 0; height: 2.3em; display: grid; grid-auto-flow: column; justify-content: center; align-content: center; gap: 0.3em; background: var(--gold); color: var(--ink); white-space: nowrap; box-shadow: inset 0 -0.14em 0 #0002; }
+#motto, #motto b { font: 400 1em/1 Caprasimo; }
+#motto { font-size: 1.62em; top: 2.53em; height: 1.42em; }
+#motto b { color: #b3123f; }
+#spot { position: fixed; left: 0.6em; right: 16.2em; bottom: 8.35em; height: 1.95em; display: flex; align-items: center; gap: 0.7em; padding: 0 0.8em; border-radius: 0.5em; background: var(--ink); color: var(--paper); font-weight: 700; white-space: nowrap; }
+#spot b { font-weight: 800; }
+#spot em { width: 12em; font-style: normal; color: var(--gold); font-variant-numeric: tabular-nums; }
+#spot .bar { flex: 1; display: flex; height: 1.05em; border-radius: 0.25em; overflow: hidden; box-shadow: 0 0 0 0.12em #fff6e2; }
+#spot .bar i { flex: 1; }
+#spot .key { display: flex; align-items: center; gap: 0.35em; font-size: 0.9em; }
+#spot .key i { width: 0.95em; height: 0.95em; border-radius: 0.2em; margin-left: 0.5em; }
+#spot .shade { background: #6a58c8; }
+#spot .sun { background: #ffe3ae; }
+#spot .seen { background: #ff7a00; }

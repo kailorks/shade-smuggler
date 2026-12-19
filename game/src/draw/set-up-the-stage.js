@@ -14,7 +14,7 @@ export function setUpStage(canvas) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#c98f5c');
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 20, 320);
-  return { renderer, scene, camera, width: 1280, height: 800, margins: { top: 66, bottom: 160, side: 6, panel: 250 } };
+  return { renderer, scene, camera, width: 1280, height: 800, margins: { top: 104, bottom: 160, side: 6, panel: 250 } };
 }
 
 /** Fits the square between the bars at the top and bottom of the screen. */

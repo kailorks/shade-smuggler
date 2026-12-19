@@ -77,8 +77,8 @@ function drawTheSafeLine(mat, safe) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 onFloor;\n${SAFE_GLSL}`).replace('#include <opaque_fragment>', `#include <opaque_fragment>
       float m = shadeAt(onFloor);
       float l = max(abs(shadeAt(onFloor + vec2(0.05, 0.0)) - shadeAt(onFloor - vec2(0.05, 0.0))), abs(shadeAt(onFloor + vec2(0.0, 0.05)) - shadeAt(onFloor - vec2(0.0, 0.05))));
-      gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.86, 0.82, 1.1), m * 0.8);
-      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.72, 0.86, 1.0), l * 0.5);`);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.5, 0.46, 0.82), m * 0.9);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.72, 0.86, 1.0), l * 0.85);`);
   };
 }
 

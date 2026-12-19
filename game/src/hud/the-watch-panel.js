@@ -21,10 +21,10 @@ export class WatchPanel {
   constructor(root) {
     this.root = root;
     root.innerHTML = `<h4>Next move</h4><p class="next"></p><h4>The watch</h4><ol></ol><h4>On the ground</h4><ul class="legend">
-      <li><i class="sight"></i>his sight: in the sun he sees you</li>
-      <li><i class="shade"></i>shade: hidden past two steps</li>
-      <li><i class="beat"></i>a beat you learned by watching</li>
-      <li><i class="ring"></i>a footstep, heard through walls</li></ul>`;
+      <li><i class="sight"></i>his sight: he sees you here</li>
+      <li><i class="shade"></i>shade: safe past two steps</li>
+      <li><i class="beat"></i>a beat you have learned</li>
+      <li><i class="ring"></i>a footstep you heard</li></ul>`;
     this.list = root.querySelector('ol');
     this.next = root.querySelector('.next');
   }

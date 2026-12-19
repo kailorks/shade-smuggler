@@ -5,7 +5,7 @@ import { coneReach } from '../watch/cone-cut-short-by-walls.js';
 import { SAFE_GLSL } from '../shade/paint-the-safe-ground.js';
 
 const RAYS = 56;
-const MOOD_INK = { beat: ['#ff8400', 0.6], curious: ['#ff4a12', 0.68], search: ['#ff4a12', 0.62], home: ['#ff8400', 0.45], chase: ['#e8102c', 0.74] };
+const MOOD_INK = { beat: ['#ff8c00', 0.82], curious: ['#ff4a12', 0.84], search: ['#ff4a12', 0.8], home: ['#ff8400', 0.45], chase: ['#e8102c', 0.84] };
 
 const vertex = `
 varying vec2 ground;
@@ -24,7 +24,7 @@ void main() {
   float wave = 0.5 + 0.5 * sin((d - time * 1.6) * 5.0);
   float hatch = step(0.62, fract((ground.x + ground.y) * 2.6));
   float a = strength * fall * (0.86 + 0.14 * wave) + rim * 0.5;
-  float ghost = hatch * 0.2 + rim * 0.5;
+  float ghost = hatch * 0.1 + rim * 0.34;
   a = mix(ghost, a, seen);
   // doubt fills the cone from his feet outwards
   float fill = smoothstep(notice * far + 0.05, notice * far - 0.05, d) * step(0.02, notice);

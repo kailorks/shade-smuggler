@@ -16,6 +16,7 @@ import { CoverSign } from './hud/in-the-shade-or-in-the-sun.js';
 import { Signboard } from './hud/signboard-and-satchel.js';
 import { Labels } from './hud/labels-over-the-square.js';
 import { WatchPanel } from './hud/the-watch-panel.js';
+import { SpotStrip } from './hud/this-spot-for-the-next-half-minute.js';
 import { tallyLine } from './hud/a-line-of-counts.js';
 import { advise, hush } from './hud/callouts-and-advice.js';
 import { showPage, hidePage } from './screens/turn-the-page.js';
@@ -28,7 +29,7 @@ import { poseForShot } from './shots/pose-a-real-moment.js';
 const TICK = 1 / 60;
 const canvas = document.querySelector('#square');
 const game = { picture: new Picture(canvas), hands: new Hands(canvas), day: null, demo: null, paused: false, sky: 0 };
-const signs = { dial: new DialSign(document.querySelector('#dial'), (way) => (game.hands.pressed = way)), cover: new CoverSign(document.querySelector('#cover')), board: new Signboard(), labels: new Labels(game.picture.stage), watch: new WatchPanel(document.querySelector('#watch')) };
+const signs = { dial: new DialSign(document.querySelector('#dial'), (way) => (game.hands.pressed = way)), cover: new CoverSign(document.querySelector('#cover')), board: new Signboard(), labels: new Labels(game.picture.stage), watch: new WatchPanel(document.querySelector('#watch')), spot: new SpotStrip(document.querySelector('#spot')) };
 document.querySelector('#tally').textContent = tallyLine();
 const swift = new Swift(game.picture.stage.scene, (text) => advise(text, 4));
 
@@ -118,6 +119,7 @@ function frame(dt) {
   signs.board.update(day);
   signs.labels.update(day, dt);
   signs.watch.update(day);
+  if (!document.body.classList.contains('demo')) signs.spot.update(day);
   if (!demo) playOn(day.wardens.some((w) => w.mood === 'chase') ? 'chase' : day.wardens.some((w) => w.mood !== 'beat') ? 'doubt' : 'calm');
 }
 

@@ -4,8 +4,8 @@ import * as THREE from './three.js';
 export class WhereYouStand {
   constructor(scene) {
     const flat = (inner, outer, parts) => new THREE.RingGeometry(inner, outer, parts).rotateX(-Math.PI / 2);
-    this.ring = new THREE.Mesh(flat(0.5, 0.62, 48), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
-    this.halo = new THREE.Mesh(flat(0.62, 0.7, 48), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, depthWrite: false }));
+    this.ring = new THREE.Mesh(flat(0.56, 0.74, 48), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+    this.halo = new THREE.Mesh(flat(0.74, 0.85, 48), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, depthWrite: false }));
     this.safe = new THREE.Color('#19d08b');
     this.seen = new THREE.Color('#ff6a1a');
     this.root = new THREE.Group();

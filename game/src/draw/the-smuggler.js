@@ -6,6 +6,7 @@ import { inkLine } from './ink-line-round-figures.js';
 import { rolled } from './parasols.js';
 import { seenThrough } from './figures-show-through-trees.js';
 
+export const SIZE = 1.5; // drawn a little larger than life, so your eye finds you first
 const CLOAK = '#5b2fd0', LINING = '#ff5a4d';
 
 export function makeSmuggler() {
@@ -21,9 +22,9 @@ export function makeSmuggler() {
   const bundle = new THREE.Group();
   bundle.position.set(-0.3, 0.42, 0);
   body.add(bundle);
-  const g = inkLine(group(feet, body), '#ffffff', 0.04);
+  const g = inkLine(group(feet, body), '#ffffff', 0.07);
   g.userData = { feet: feet.userData.feet, body, bundle, carrying: '' };
-  g.scale.setScalar(1.2);
+  g.scale.setScalar(SIZE);
   return seenThrough(g, '#7a4dff');
 }
 
